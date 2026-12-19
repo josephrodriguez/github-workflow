@@ -317,10 +317,11 @@ jobs:
 
       - name: Run linting
         if: ${{ inputs.go_lint_enabled }}
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
-          version: latest
           args: --timeout=${{ inputs.go_lint_timeout }}
+          working-directory: ${{ inputs.go_project_dir || '.' }}
+          version: latest
 
       - name: Run tests
         if: ${{ inputs.go_tests_enabled }}
