@@ -13,6 +13,11 @@ on:
         required: false
         default: true
         type: boolean
+      go_modules_tidy_enabled:
+        description: "Enable or disable running 'go mod tidy' before building."
+        required: false
+        default: true
+        type: boolean        
       go_tests_enabled:
         description: "Flag to enable or disable running tests."
         required: false
@@ -243,7 +248,7 @@ jobs:
           restore-keys: ${{ runner.os }}-sonar            
 
       - name: Go tidy modules
-        if: ${{ inputs.go_modules_enabled }}
+        if: ${{ inputs.go_modules_tidy_enabled }}
         working-directory: ${{ inputs.go_project_dir || '.' }}
         run: go mod tidy
 
