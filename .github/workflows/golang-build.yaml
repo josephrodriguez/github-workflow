@@ -377,6 +377,7 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         if: ${{ inputs.go_trivy_enabled }}
         with:
+          scan-type: fs
           scan-ref: ${{ inputs.go_project_dir || '.' }}
           exit-code: ${{ inputs.go_trivy_exit_code }}
           
