@@ -141,7 +141,7 @@ on:
       go_revive_exit_code:
         description: "Exit code for revive linter."
         required: false
-        default: '0'
+        default: '1'
         type: string
       go_govulncheck_enabled:
         description: "Flag to enable or disable installing and running govulncheck."
