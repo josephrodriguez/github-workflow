@@ -378,7 +378,7 @@ jobs:
         if: ${{ inputs.go_trivy_enabled }}
         with:
           scan-type: fs
-          trivy-version: latest
+          version: latest
           scan-ref: ${{ inputs.go_project_dir || '.' }}
           exit-code: ${{ inputs.go_trivy_exit_code }}
           
