@@ -148,6 +148,16 @@ on:
         required: false
         default: ""
         type: string
+      go_trivy_enabled:
+        description: "Flag to enable or disable running Trivy vulnerability scanning."
+        required: false
+        default: false
+        type: boolean
+      go_trivy_exit_code:
+        description: "Exit code for Trivy vulnerability scanning."
+        required: false
+        default: '0'
+        type: string
       go_project_dir:
         description: "Path to the Go project directory to build. If empty, builds from root."
         required: false
@@ -156,7 +166,7 @@ on:
       go_artifacts_enabled:
         description: "Flag to enable or disable uploading build artifacts."
         required: false
-        default: true
+        default: false
         type: boolean
       go_artifacts_name:
         description: "Name for the uploaded artifacts."
@@ -363,6 +373,13 @@ jobs:
             echo "Margin: $(( coverage_int - threshold ))%"
           fi
 
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        if: ${{ inputs.go_trivy_enabled }}
+        with:
+          scan-ref: ${{ inputs.go_project_dir || '.' }}
+          exit-code: ${{ inputs.go_trivy_exit_code }}
+          
       - name: Build binaries
         working-directory: ${{ inputs.go_project_dir || '.' }}
         env:
