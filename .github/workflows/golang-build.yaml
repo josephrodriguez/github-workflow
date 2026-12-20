@@ -378,6 +378,7 @@ jobs:
         if: ${{ inputs.go_trivy_enabled }}
         with:
           scan-type: fs
+          trivy-version: latest
           scan-ref: ${{ inputs.go_project_dir || '.' }}
           exit-code: ${{ inputs.go_trivy_exit_code }}
           
@@ -392,7 +393,7 @@ jobs:
            go build \
             -ldflags "${{ inputs.go_build_ldflags }}" \
             -gcflags "${{ inputs.go_build_gcflags }}" \
-            -o "${{ github.workspace }}/${{ inputs.go_build_output_dir }}/${{ inputs.go_build_output_name }}" \
+            -o "${{ inputs.go_build_output_dir }}/${{ inputs.go_build_output_name }}" \
             .
 
       - name: List binaries
