@@ -96,7 +96,7 @@ on:
       go_lint_enabled:
         description: "Flag to enable or disable running golangci-lint."
         required: false
-        default: false
+        default: true
         type: boolean        
       go_lint_timeout:
         description: "Timeout for golangci-lint (e.g., '5m')."
@@ -116,7 +116,7 @@ on:
       go_staticcheck_enabled:
         description: "Flag to enable or disable installing and running staticcheck."
         required: false
-        default: false
+        default: true
         type: boolean
       go_staticcheck_version:
         description: "Version of staticcheck to install (e.g., '2025.1.1'). Empty = latest."
@@ -126,7 +126,7 @@ on:
       go_revive_enabled:
         description: "Flag to enable or disable installing and running revive."
         required: false
-        default: false
+        default: true
         type: boolean
       go_revive_version:
         description: "Version of revive to install (e.g., 'latest' or a semver). Empty = latest."
@@ -141,7 +141,7 @@ on:
       go_govulncheck_enabled:
         description: "Flag to enable or disable installing and running govulncheck."
         required: false
-        default: false
+        default: true
         type: boolean
       go_govulncheck_version:
         description: "Version of govulncheck to install (e.g., 'latest' or a semver). Empty = latest."
@@ -151,7 +151,7 @@ on:
       go_trivy_enabled:
         description: "Flag to enable or disable running Trivy vulnerability scanning."
         required: false
-        default: false
+        default: true
         type: boolean
       go_trivy_exit_code:
         description: "Exit code for Trivy vulnerability scanning."
