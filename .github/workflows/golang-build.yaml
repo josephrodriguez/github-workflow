@@ -396,11 +396,6 @@ jobs:
             -o "${{ inputs.go_build_output_dir }}/${{ inputs.go_build_output_name }}" \
             .
 
-      - name: List binaries
-        run: |
-          echo "Generated binaries:"
-          ls -lh ${{ inputs.go_build_output_dir }}/
-
       - name: SonarQube analysis
         if: ${{ inputs.sonar_analysis_enabled }}
         uses: SonarSource/sonarqube-scan-action@v9
