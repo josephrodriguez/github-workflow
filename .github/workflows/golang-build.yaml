@@ -138,6 +138,11 @@ on:
         required: false
         default: ""
         type: string
+      go_revive_exit_code:
+        description: "Exit code for revive linter."
+        required: false
+        default: '1'
+        type: string
       go_govulncheck_enabled:
         description: "Flag to enable or disable installing and running govulncheck."
         required: false
@@ -308,9 +313,9 @@ jobs:
         working-directory: ${{ inputs.go_project_dir || '.' }}
         run: |
           if [ -n "${{ inputs.go_revive_rules_file }}" ]; then
-            revive -config "${{ inputs.go_revive_rules_file }}" ./...
+            revive -config "${{ inputs.go_revive_rules_file }}" -set_exit_status=${{ inputs.go_revive_exit_code }} ./...
           else
-            revive ./...
+            revive -set_exit_status=${{ inputs.go_revive_exit_code }} ./...
           fi
 
       - name: Install govulncheck
@@ -378,7 +383,7 @@ jobs:
         if: ${{ inputs.go_trivy_enabled }}
         with:
           scan-type: fs
-          trivy-version: latest
+          version: latest
           scan-ref: ${{ inputs.go_project_dir || '.' }}
           exit-code: ${{ inputs.go_trivy_exit_code }}
           
